@@ -1,0 +1,160 @@
+studio-tools,#studio-panel{font:13px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;color:#eee}
+studio-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:6px 0}
+studio-tools button,#studio-panel button{font:inherit;cursor:pointer;border-radius:8px;background:transparent;color:#bcbcc2;padding:6px 9px;border:0}
+studio-tools button:nth-child(-n+2),#studio-panel .Working{color:#efefef}
+studio-tools button:hover,#studio-panel button:hover,#studio-panel .on{background:#303033;color:white}
+#studio-panel{position:fixed;z-index:100;right:12px;top:52px;bottom:16px;width:min(385px,94vw);display:flex;flex-direction:column;background:#171719;border:1px solid #363638;box-shadow:0 12px 48px #0006;border-radius:16px;padding:12px}
+#studio-panel nav{display:flex;border-bottom:1px solid #333;padding-bottom:10px}
+#studio-panel nav button:last-child{margin-left:auto;font-size:18px}
+#studio-panel input{margin:12px 0 0;border:1px solid #39393b;border-radius:9px;padding:9px;background:#212123}
+#studio-panel section{overflow:auto;min-height:0;padding:8px}
+#studio-panel h3{font-size:16px;font-weight:550;margin:10px 0}
+#studio-panel section button{width:100%;display:block;text-align:left;background:#232326;margin:8px 0;padding:12px}
+#studio-panel strong{display:block;font-weight:500;overflow-wrap:anywhere;color:#f4f4f6}
+#studio-panel small{font-size:12px;color:#aaaab1}
+#studio-panel button small:first-child{float:right;margin-left:8px}
+#studio-panel .Needsinput,#studio-panel .Error{color:#fff}
+#studio-panel p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:12px 0}
+#studio-panel img{width:100%;border-radius:6px}
+[data-project-folder] svg.lucide-folder{color:#bdbdbd;fill:currentColor}
+
+html body :is([data-slot=composer-host],[data-chat-composer-main-surface],[data-chat-composer-surface]){
+ --chat-composer-highlight:transparent;--chat-composer-contrast-outline:transparent;
+ --chat-composer-glass-surface:transparent;
+ border:0!important;outline:none!important;box-shadow:none!important;
+ border-radius:18px!important;background:transparent!important
+}
+html body [data-chat-composer-main-surface]{padding:0!important}
+html body :is([data-slot=composer-host],[data-chat-composer-main-surface],[data-chat-composer-surface])::after,
+html body :is([data-slot=composer-host],[data-chat-composer-main-surface],[data-chat-composer-surface])::before{
+ border:0!important;box-shadow:none!important;background:transparent!important
+}
+
+/* Graphite */
+:root body{
+ color-scheme:dark;--surface-grain:none!important;
+ --background:#171717!important;--foreground:#f4f4f4!important;
+ --sidebar:#101010!important;--sidebar-foreground:#ededed!important;
+ --sidebar-muted-foreground:#aaa!important;--sidebar-border:#222!important;
+ --sidebar-accent:#292929!important;--sidebar-row-selected:#292929!important;
+ --sidebar-row-active:#292929!important;--sidebar-row-hover:#202020!important;
+ --primary:#eee!important;--primary-foreground:#111!important;
+ --ring:#bbb!important;--accent:#303030!important;--accent-foreground:white!important;
+ --muted:#262626!important;--muted-foreground:#b0b0b0!important;
+ --border:#ffffff17!important;--input:#343434!important;
+}
+body [data-slot=sidebar-inset],body [data-workspace-area=conversation]{background:#171717!important}
+body [data-slot=sidebar-inner],body [data-slot=sidebar]{background:#101010!important}
+html body [data-sidebar-row],html body [data-thread-item]{box-shadow:none!important;border-inline-start:0!important;border-radius:9px!important}
+html body [data-sidebar-row]:hover{background:#ffffff0e!important}
+html body [data-sidebar-row]:is([aria-current=true],[aria-current=page]){background:#ffffff1c!important}
+body [data-chat-header],body [data-slot=sidebar-inner],body .chat-markdown,body .composer-tiptap{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+body .chat-markdown a{color:#eee;text-decoration:underline;text-underline-offset:3px}
+body [data-user-message-bubble]{background:#ffffff12!important;color:#fafafa!important;border:0!important;border-radius:18px!important}
+html.dark body [data-slot=composer-host],html body [data-slot=composer-host],body #studio-panel,body [data-chat-header]{
+ background:rgba(48,48,48,.74)!important;backdrop-filter:blur(26px) saturate(0%)!important
+}
+body [data-chat-header]{background:#171717cf!important}
+body #studio-panel{background:#1e1e1edb!important;border:none}
+body #studio-panel section button,body #studio-panel input{background:#ffffff0c}
+body studio-tools button:hover,body #studio-panel button:hover{background:#ffffff17}
+@media(prefers-reduced-transparency:reduce){
+ html.dark body [data-slot=composer-host],body #studio-panel,body [data-chat-header]{background:#282828!important;backdrop-filter:none!important}
+}
+
+body [data-slot=sidebar-inset],body [data-slot=sidebar-inner],body [data-workspace-area=conversation],body [data-slot=sidebar-inset]>div.bg-background,body [data-chat-header]{
+ background:linear-gradient(#0009,#0006 50%,#000a),url('/eye.png') var(--eye-frame,center/cover) fixed no-repeat #060606!important
+}
+body [data-slot=sidebar-inner]{background:linear-gradient(#050505dd,#030303eb),url('/eye.png') 45% center/cover fixed no-repeat!important}
+body [data-workspace-area=conversation]:has([data-message-role]){background:linear-gradient(#000b,#000c),url('/eye.png') var(--eye-frame,center/cover) fixed no-repeat!important}
+body .chat-markdown,body h1{text-shadow:0 1px 5px #000}
+body studio-tools{gap:6px;padding:8px 0}
+body studio-tools button{color:#eee;background:#101010c9;backdrop-filter:blur(12px);border-radius:15px;padding:6px 12px}
+body studio-tools button[aria-pressed=true]{color:#111;background:#eee;font-weight:600}
+body #studio-panel h4{font-size:12px;color:#bbb;margin:14px 0 5px}
+#studio-panel .studio-line{display:flex;align-items:center;gap:5px}
+#studio-panel .studio-line button{margin:2px 0;min-width:0}
+#studio-panel .studio-line button:last-child{width:auto;color:#ddd;background:transparent;font-size:12px}
+#studio-panel section input{width:100%;font:inherit;color:white;background:#161616;border-radius:10px;padding:10px;margin-bottom:10px}
+#studio-panel summary{cursor:pointer;color:#ddd}
+body studio-tools button,body #studio-panel nav button,body #studio-panel section button{
+ background:linear-gradient(165deg,#ffffff12,transparent 65%),rgba(32,32,32,.68);
+ backdrop-filter:blur(26px) saturate(0%);box-shadow:inset 0 1px #ffffff24,0 3px 12px #0002;
+ border-radius:16px;color:#f1f1f1
+}
+body studio-tools button[aria-pressed=true],body #studio-panel nav button.on{background:#ffffffe0;color:#111}
+body studio-tools button:hover,body #studio-panel button:hover{background:#454545dd;color:white}
+@media(prefers-reduced-transparency:reduce){
+ body studio-tools button,body #studio-panel section button,body #studio-panel nav button{backdrop-filter:none;background:#242424}
+}
+
+/* A single glass surface from input through checkout. */
+html body [data-slot=composer-shell]:has(studio-tools){
+ background:rgba(29,29,30,.89);backdrop-filter:blur(26px) saturate(0);
+ border-radius:20px;box-shadow:0 8px 26px #0002
+}
+html body [data-slot=composer-shell]:has(studio-tools)::before{display:none}
+html.dark body [data-slot=composer-shell]:has(studio-tools) :is([data-slot=composer-host],[data-slot=composer-context-strip]),
+html body [data-slot=composer-shell]:has(studio-tools) :is([data-slot=composer-host],[data-slot=composer-context-strip]){
+ background:transparent!important;backdrop-filter:none!important;box-shadow:none!important
+}
+body [data-slot=composer-context-strip]{padding:1px 12px 6px;color:#adadaf}
+body studio-tools{gap:clamp(4px,1.4vw,18px);padding:2px 10px 5px;align-items:center}
+html body studio-tools button,html body studio-tools button[aria-pressed]{
+ display:inline-flex;align-items:center;gap:6px;min-height:29px;
+ font:500 12px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;
+ color:#c1c1c5;background:transparent;box-shadow:none;backdrop-filter:none;
+ padding:4px 6px;border-radius:6px;transition:color .14s,background .14s
+}
+html body studio-tools button:hover{color:white;background:#ffffff0c}
+body studio-tools button:focus-visible{outline:2px solid #bbb;outline-offset:1px}
+body studio-tools button::before{content:"";display:block;width:14px;height:14px;background:currentColor;mask:var(--glyph) center/contain no-repeat}
+body studio-tools button[aria-pressed]::before{mask:none;width:6px;height:6px;border-radius:50%;background:#ddd}
+body studio-tools button[aria-pressed=false]::before{background:transparent;box-shadow:inset 0 0 0 1px #999}
+body studio-tools button:nth-child(2){--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M6 4h12q3 0 3 3v8q0 3-3 3H10l-6 3v-4q-1-1-1-3V7q0-3 3-3Z'/%3E%3C/svg%3E")}
+body studio-tools button:nth-child(3){--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E")}
+body studio-tools button:nth-child(4){--glyph:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='18' cy='6' r='3'/%3E%3Cpath d='M6 15V3M9 18q9 0 9-9'/%3E%3C/svg%3E")}
+@media(prefers-reduced-transparency:reduce){html body [data-slot=composer-shell]:has(studio-tools){background:#222;backdrop-filter:none}}
+
+/* Matte controls. Paint only the shell so overlapping layers stay transparent. */
+html body [data-slot=composer-shell]:has(studio-tools){
+ background:rgba(6,6,8,.72)!important;box-shadow:none!important;backdrop-filter:blur(12px)
+}
+html body [data-slot=composer-shell] :is([data-chat-composer-form],[data-chat-composer-main-surface],[data-chat-composer-body],[data-chat-composer-surface],[data-chat-composer-footer],studio-tools){
+ background:transparent!important;box-shadow:none!important;backdrop-filter:none!important
+}
+body #studio-panel{background:#09090bea!important;box-shadow:none;backdrop-filter:blur(14px)}
+body #studio-panel nav,body studio-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+body studio-tools{padding:4px 12px 10px}
+body #studio-panel nav{padding:0 0 12px;border:0}
+html body :is(studio-tools,#studio-panel nav,[data-chat-composer-form],[data-slot=composer-context-strip],[data-slot=sidebar-inner],[data-chat-header]) button:not([data-slot=sidebar-rail]),
+html body #studio-panel section button{
+ background:#0e0e11!important;box-shadow:none!important;text-shadow:none!important;
+ border:0!important;backdrop-filter:none!important;color:#dedde2!important
+}
+html body studio-tools button,html body #studio-panel nav button{
+ min-height:32px;padding:6px 10px;border-radius:9px;font:500 12px/1.25 -apple-system,BlinkMacSystemFont,sans-serif
+}
+html body #studio-panel nav button:last-child{margin-left:0;width:30px;font-size:17px;padding:0}
+html body :is(studio-tools,#studio-panel,[data-chat-composer-form],[data-slot=composer-context-strip],[data-slot=sidebar-inner],[data-chat-header]) button:not([data-slot=sidebar-rail]):is(:hover,:focus-visible){background:#201a26!important;color:#eee3ff!important}
+html body #studio-panel nav button.on,html body studio-tools button[aria-pressed=true]{background:#1d1526!important;color:#d4acff!important}
+body studio-tools button::before{background-color:#c598fa}
+body studio-tools button[aria-pressed=true]::before{background:#ff486b}
+body studio-tools button[aria-pressed=false]::before{background:#777;box-shadow:none}
+body :is(button,[role=button],[data-chat-composer-footer],[data-slot=composer-context-strip]) svg,
+body :is([data-chat-composer-footer],button) img:not([data-avatar]){
+ filter:brightness(0) saturate(100%) invert(71%) sepia(32%) saturate(1437%) hue-rotate(217deg) brightness(102%)!important
+}
+body button:is([aria-label^="Stop"],[aria-label^="Cancel"]) svg{filter:brightness(0) saturate(100%) invert(42%) sepia(80%) saturate(2242%) hue-rotate(318deg)!important}
+body #studio-panel .studio-line{gap:8px}
+body #studio-panel .studio-line button:last-child{color:#c9a2f5!important}
+@media(prefers-reduced-transparency:reduce){html body [data-slot=composer-shell]:has(studio-tools){background:#09090b!important}}
+
+/* Keep the full resize target clear of button fills. */
+html body [data-slot=sidebar-container]{border-inline-end-color:transparent!important}
+html body [data-slot=sidebar-container] button[data-slot=sidebar-rail],
+html body [data-slot=sidebar-container] button[data-slot=sidebar-rail]:is(:hover,:focus-visible,:active){
+ background:transparent!important;box-shadow:none!important;border:0!important
+}
+html body button[data-slot=sidebar-rail]::after{width:1px!important;background:transparent!important}
+html body button[data-slot=sidebar-rail]:is(:hover,:focus-visible,:active)::after{background:rgba(255,255,255,.24)!important}

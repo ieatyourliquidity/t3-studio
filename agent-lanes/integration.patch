@@ -1,0 +1,56 @@
+diff --git a/apps/web/src/components/chat/ThreadDetailsCard.tsx b/apps/web/src/components/chat/ThreadDetailsCard.tsx
+index bfe69fd0..312e9f41 100644
+--- a/apps/web/src/components/chat/ThreadDetailsCard.tsx
++++ b/apps/web/src/components/chat/ThreadDetailsCard.tsx
+@@ -20,6 +20,7 @@ import {
+ import { observeResize } from "../../lib/observeResize";
+ import { requestWorkspaceFocus } from "../../lib/workspaceFocus";
+ import { useOwnerWindow } from "../../lib/ownerWindow";
++import { ThreadAgentLanesCard } from "./ThreadAgentLanesCard";
+ 
+ // Environment and workspace stay visible at compact density so they remain reachable by scrolling
+ // without pushing previously compact cards into essential density.
+@@ -202,7 +203,7 @@ export function ThreadDetailsCard({
+           data-workspace-focus-key={`details:${threadRef.environmentId}:${threadRef.threadId}`}
+           // Skip the return transition to avoid overlapping the rising preview.
+           className={cn(
+-            "absolute z-20",
++            "absolute z-20 flex flex-col gap-3 overflow-y-auto",
+             topInset > 0 && "transition-[top] duration-150 ease-out motion-reduce:transition-none",
+           )}
+           style={{
+@@ -215,6 +216,7 @@ export function ThreadDetailsCard({
+           data-thread-details-panel="inline"
+         >
+           {card}
++          <ThreadAgentLanesCard threadRef={threadRef} />
+         </aside>
+       ) : null}
+       {/* Rendered in both modes: base-ui keeps a popup that unmounts mid-open
+@@ -239,8 +241,13 @@ export function ThreadDetailsCard({
+         padding="none"
+       >
+         {mode === "popover" ? (
+-          <div data-density={density} data-thread-details-panel="popover">
++          <div
++            data-density={density}
++            data-thread-details-panel="popover"
++            className="flex max-h-[min(calc(100dvh-6.5rem),calc(var(--available-height,100dvh)-1rem))] flex-col gap-3 overflow-auto"
++          >
+             {card}
++            <ThreadAgentLanesCard threadRef={threadRef} />
+           </div>
+         ) : null}
+       </PopoverPopup>
+diff --git a/apps/web/src/index.css b/apps/web/src/index.css
+index 318598b5..f36148fc 100644
+--- a/apps/web/src/index.css
++++ b/apps/web/src/index.css
+@@ -1,6 +1,7 @@
+ /* Clerk injects its component styles into the clerk layer (clerkAppearance.cssLayerName). */
+ @layer theme, base, clerk, components, utilities;
+ @import "tailwindcss";
++@import "./styles/knowns.css";
+ /* The terminal surface builds its DOM with utility classes from the shared package. */
+ @source "../../../packages/terminal-ghostty/src";
+ 

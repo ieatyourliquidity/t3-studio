@@ -1,0 +1,14 @@
+.env*
+.DS_Store
+*.log
+*.app/
+*.saved/
+node_modules/
+__pycache__/
+.studio-memory.md
+dist/
+studio/client/
+agent-lanes/lanes/
+agent-lanes/staged/
+agent-lanes/local-entitlements.plist
+agent-lanes/lane-tools/
