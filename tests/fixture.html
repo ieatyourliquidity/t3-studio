@@ -1,0 +1,99 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=studio.css>
+<body style="background:#171719"><studio-tools></studio-tools>
+<script>
+localStorage.clear()
+let tick,now=Date.now(),calls=[],count=0
+Date.now=()=>now
+window.setInterval=(f,t)=>{if(t===3000)tick=f}
+const ok=x=>{if(!x)throw Error('failure '+(count+1));count++}
+const one=x=>document.querySelector(x),click=t=>[...document.querySelectorAll('button')].find(x=>x.innerText.trim().split(' · G')[0]===t).click()
+</script>
+<script src=auto.js></script><script src=studio.js></script>
+<script>
+let model,thread,data,draft='',busy=false
+const key=()=>'studio.bt.v1.'+JSON.stringify(['local',thread])
+const get=()=>JSON.parse(localStorage.getItem(key()))
+function bind(provider){
+ thread=provider;location.hash='/local/'+thread
+ data={thread:{id:thread},messages:[],runs:[]}
+ model={instanceId:provider,model:provider==='codex'?'astra':'neon'}
+ const r='local',c={id:thread},h=true,e={btData:data},i=1,a={current:i},D={current:{getSendContext:()=>({selectedModelSelection:model})}},studioMaySend=()=>true,I=false,L=false,R=false,z=false,F=false,le=null,se=[],P={},k={get current(){return draft}},A={},j={},M={},y='idle',ys=()=>crypto.randomUUID(),b='default',nc='default',je=o=>{calls.push(o.input);return {_tag:'Success'}}
+ /*BRIDGE*/
+}
+function finish(action='continue'){
+ const {id,token}=get().pending,runId=crypto.randomUUID()
+ data.messages.push({id,role:'user',runId},{role:'assistant',runId,text:action==='bad'?'error':'BT1 | '+token+' | '+action+' | 2 | 210 ms → 85 ms | Local benchmark · low risk | Test cold starts'})
+ data.runs.push({id:runId,status:'completed'})
+}
+async function step(label){click(label);await navigator.locks.request(key(),()=>{});await tick()}
+async function start(){
+ click('Review');one('.bt-entry').click()
+ one('input[type=checkbox]').checked=false;const input=one('textarea');input.value='Reduce time to first render';input.oninput()
+ await step('Start Breakthrough')
+}
+window.onload=async()=>{
+try{
+ for(const provider of ['codex','antigravity']){
+ bind(provider);const base=calls.length
+ ok(studioQuality.current()==='Standard');ok(!get())
+ draft='keep';await start();ok(calls.length===base);draft=''
+ await start();ok(calls.length===base+1);ok(calls.at(-1).modelSelection.instanceId===provider)
+ await tick();ok(calls.length===base+1)
+ await step('Pause after current turn');finish();await tick();now+=30000;await tick()
+ ok(get().history.length===1&&get().state==='paused'&&calls.length===base+1)
+ await step('Resume from checkpoint');ok(calls.length===base+2)
+ finish();await tick();now+=30000;await tick();ok(calls.length===base+3)
+ finish();await tick();ok(get().state==='complete'&&get().history.length===3)
+ await tick();ok(calls.length===base+3)
+ }
+ bind('restart');await start();let stored=get();stored.owner='old';localStorage.setItem(key(),JSON.stringify(stored))
+ finish();await tick();now+=30000;await tick();ok(!get().pending&&get().history.length===1)
+ await step('Resume from checkpoint');finish('bad');await tick();ok(get().state==='paused')
+ bind('frontier');click('Review');one('.bt-entry').click();click('Frontier');one('input[type=checkbox]').checked=false
+ one('textarea').value='Try alternatives';one('textarea').oninput();await step('Start Breakthrough')
+ ok(get().limit===12)
+ for(let i=0;i<12;i++){finish();await tick();now+=30000;await tick()}
+ ok(get().state==='complete'&&get().history.length===12)
+ const before=calls.length;await step('Extend budget by 12 generations')
+ ok(get().limit===24&&calls.length===before&&get().state==='paused')
+ model.model='different';await step('Resume from checkpoint');ok(calls.length===before)
+ model.model='neon';await step('Resume from checkpoint');ok(calls.length===before+1)
+ finish('stop');await tick();ok(get().state==='complete')
+ const lane=document.createElement('div');document.body.append(lane)
+ const rows=[
+ {key:'a',childThreadId:'A',status:'completed',startedAt:'2026-01-01T12:00Z',completedAt:'2026-01-01T12:04Z',rawSubagent:{runId:'a',completionDelivery:{state:'acknowledged',observedByRunId:'b'}}},
+ {key:'b',childThreadId:'B',active:true,status:'running',startedAt:'2026-01-01T12:05Z',rawSubagent:{runId:'b'}},
+ {key:'c',status:'idle',rawSubagent:{runId:'c'}},
+ {key:'d',status:'failed',active:true,rawSubagent:{status:'failed'}}
+ ]
+ let clicked=''
+ studioLanes.render(lane,rows,null,o=>clicked=o.id,o=>o.key,()=>null)
+ ok(lane.innerText.includes('Lead acknowledged → later dispatched b'))
+ ok(studioLanes.state(rows[1],Date.parse('2026-01-01T12:18Z')).status==='Quiet · check')
+ ok(studioLanes.state(rows[2]).status==='idle')
+ ok(studioLanes.state(rows[3]).status==='failed')
+ lane.querySelector('button').click();ok(clicked==='row:b')
+ rows[0].rawSubagent.completionDelivery={state:'delivered'}
+ studioLanes.render(lane,rows,null,()=>{},o=>o.key,()=>null)
+ ok(!lane.innerText.includes('later dispatched'))
+ lane.remove()
+ bind('background')
+ let status
+ window.fetch=async(url,opts)=>{
+  const req=JSON.parse(opts.body)
+  if(req.op==='register')status={key:'marker',updated:1,thread:req.thread,mode:req.mode,goal:req.goal,model:req.model,state:'running',limit:3,history:[],pending:{i:1}}
+  if(req.op==='pause')status={...status,state:'paused',updated:2}
+  return {ok:true,json:async()=>status}
+ }
+ click('Review');one('.bt-entry').click()
+ const goal=one('textarea');goal.value='Test background';goal.oninput()
+ const n0=calls.length
+ await step('Start Breakthrough');ok(get().background&&calls.length===n0+1)
+ await step('Pause after current turn');ok(get().state==='paused')
+ now+=180000;await tick();ok(calls.length===n0+1)
+ bind('demo');await start();finish();await tick();await step('Pause after current turn')
+ ok(one('.bt').innerText.includes('210 ms'))
+ document.title=count+' checks passed'
+}catch(e){document.title=e.message;document.body.append(e.stack)}
+}
+</script>

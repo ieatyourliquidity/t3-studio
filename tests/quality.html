@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="studio.css">
+<body style="background:#141414"><studio-tools></studio-tools><button aria-expanded="false">Agent Lanes 1 live</button><div data-message-role="assistant" style="white-space:pre-wrap;color:white;max-width:300px">Test reply</div>
+<script src="auto.js"></script><script src="studio.js"></script>
+<script>
+let count=0
+function ok(x){if(!x)throw Error('check '+(count+1));count++}
+try{
+localStorage.clear()
+const one=s=>document.querySelector(s),click=t=>[...document.querySelectorAll('button')].find(b=>b.textContent===t).click()
+const review=(msg)=>{one('[data-message-role]').textContent=msg;click('Review');return one('.ql').innerText}
+ok(studioAuto('test').includes('Standard.'))
+ok(studioAuto('solo only: test').includes('Solo only.'))
+ok(studioAuto('/command')==='/command')
+ok(studioAuto('$desk-loop show').includes('No added delegation'))
+ok(review('hello').includes('No quality report'))
+for(const mode of ['Quick','Standard','Pro','Deep','Standard']){
+ click(mode);ok(studioAuto('build').includes(mode+'.'));ok(one('.qlmodes [aria-pressed=true]').textContent===mode)
+}
+click('Auto on');ok(studioAuto('test')==='test');click('Auto off')
+const data='Sample only. All 14 checks passed.\nQL1 | Standard | 1 | 8,9.4 | pass | Reviewer completed | 14 tests passed | All checks passed'
+ok(review(data.replace('| pass |','| fail |')).includes('Checks failed'))
+ok(review(data.replace('8,9.4','?')).includes('Unscored'))
+ok(review(data.replace('8,9.4','11')).includes('Incomplete'))
+ok(review(data.replace(' 1 ',' 2 ')).includes('Budget exceeded'))
+ok(review(data.replace('\n',' ')).includes('Target reported met'))
+ok(!one('#studio-panel').innerText.includes('QL1 |'))
+ok(review(data).includes('Target reported met'))
+ok(document.querySelectorAll('.qlrow').length===2)
+one('.ql details').open=true
+ok(one('.ql').innerText.includes('14 tests passed'))
+document.title=count+' checks passed'
+}catch(e){document.title='FAILED '+e.message}
+</script>

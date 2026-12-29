@@ -176,3 +176,37 @@ html body :is(button,[role=button],[data-chat-composer-footer],[data-slot=compos
 html body :is([data-chat-composer-footer],button) img:not([data-avatar]){filter:var(--studio-ink)!important}
 html body [data-sidebar-row]:is([aria-current=true],[aria-current=page]) svg{filter:brightness(0) invert(1)!important}
 html body #studio-panel .studio-line button:last-child{color:#ddd!important}
+
+#studio-panel .ql{padding:4px 0 14px;border-bottom:1px solid #ffffff25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#studio-panel .qlhead{display:flex;align-items:center;justify-content:space-between;font-size:16px;letter-spacing:-.3px}
+#studio-panel .ql small{display:block;line-height:1.6;font-size:11px;color:#b9b9be}
+#studio-panel .qlmodes{display:flex;gap:3px;margin:12px 0 6px}
+html body #studio-panel section .qlmodes button{margin:0;padding:7px 0;min-width:0;text-align:center;font-size:12px;background:#ffffff0d!important}
+html body #studio-panel section .qlmodes button:hover{background:#ffffff21!important}
+html body #studio-panel section .qlmodes button[aria-pressed=true]{background:#e6e6e6!important;color:#111!important;font-weight:600}
+#studio-panel .qlcaption{margin:14px 0 4px;color:#bcbcc4;text-transform:uppercase;letter-spacing:1px;font-size:10px}
+#studio-panel .ql p{margin:3px 0 9px;line-height:1.45}
+#studio-panel .qlrow{display:grid;grid-template-columns:58px 1fr 36px;align-items:center;gap:7px;margin:7px 0;font-size:12px}
+#studio-panel .qltrack{position:relative;border-radius:4px;height:6px;background:#ffffff20}
+#studio-panel .qltrack div{height:100%;border-radius:4px;background:#a6d4cd}
+#studio-panel .qltrack:after{content:'';position:absolute;left:93%;top:-3px;height:12px;border-left:1px solid #fff}
+#studio-panel .ql summary{cursor:pointer;padding:7px 0;font-size:12px}
+
+#studio-panel .bt{overflow-wrap:anywhere}
+#studio-panel .bt h2{font:600 21px/1.3 -apple-system,sans-serif;letter-spacing:-.6px;margin:16px 0 3px}
+#studio-panel .bt h3{margin:18px 0 6px}
+#studio-panel .bt small{display:block;color:#b9b7be;font:11px/1.5 -apple-system,sans-serif}
+#studio-panel .bt textarea{display:block;box-sizing:border-box;width:100%;resize:vertical;min-height:110px;border:1px solid #ffffff30;background:#101012;color:white;border-radius:10px;padding:12px;font:inherit}
+#studio-panel .bt progress{width:100%;accent-color:#edb16e}
+#studio-panel .bt details{border-top:1px solid #ffffff24;padding:10px 0}
+#studio-panel .bt summary{cursor:pointer;margin-bottom:6px}
+html body #studio-panel section button.bt-entry{color:#f1be87!important;background:#e6a96012!important}
+html body #studio-panel section button.bt-go{color:#201508!important;background:#eec18c!important;text-align:center;font-weight:600}
+#studio-panel .bt button:disabled{opacity:.45;cursor:default}
+#studio-panel .bt label{display:flex;align-items:center;gap:10px;cursor:pointer;margin:12px 0}
+html body #studio-panel .bt label input[type=checkbox]{appearance:auto;width:17px;height:17px;padding:0;margin:0;accent-color:#edb16e}
+.bt-lanes {padding:4px;font-size:12px;overflow-wrap:anywhere}
+.bt-lanes>button,.bt-lanes>div{display:block;width:100%;text-align:left;padding:9px 6px;border-top:1px solid #8884}
+.bt-lanes>button:hover{background:#8882;cursor:pointer}
+.bt-lanes small,.bt-lanes span{display:block;font-size:11px;opacity:.8;line-height:1.5}
+.bt-lanes span{color:#85bcb6}
